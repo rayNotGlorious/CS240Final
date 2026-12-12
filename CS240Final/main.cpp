@@ -86,13 +86,13 @@ int main() {
 
 	
 	std::vector<std::span<const std::byte>> chunks { chunkify(bytes, CHUNK_COUNT) };
-	size_t before { calculateMessageCheckSum(chunks, CHUNK_COUNT) };
+	const size_t before { calculateMessageCheckSum(chunks, CHUNK_COUNT) };
 
-	size_t left { chunks.size() / 4 };
-	size_t right { 3 * chunks.size() / 4 };
+	const size_t left { chunks.size() / 4 };
+	const size_t right { 3 * chunks.size() / 4 };
 	std::swap(chunks[left], chunks[right]);
 
-	size_t after { calculateMessageCheckSum(chunks, CHUNK_COUNT) };
+	const size_t after { calculateMessageCheckSum(chunks, CHUNK_COUNT) };
 
 	std::cout << "Before swapping: " << before << "\nAfter swapping: " << after;
 	std::swap(chunks[left], chunks[right]);
