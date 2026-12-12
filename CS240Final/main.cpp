@@ -8,7 +8,7 @@
 #include <string_view>
 #include <algorithm>
 
-constexpr size_t CHUNK_COUNT { 32 };
+constexpr size_t CHUNK_COUNT { 2 };
 constexpr size_t BYTE_COUNT { 1024 };
 
 constexpr bool USE_RANDOMIZED { false };
